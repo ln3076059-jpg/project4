@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Báo cáo & Analytics</title>
+  <link rel="stylesheet" href="style/analytics.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="order.html">Đặt hàng</a></li>
+      <li><a href="products.html">Sản Phẩm</a></li>
+      <li><a href="customers.html">Khách hàng</a></li>
+      <li><a href="analytics.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <div class="analytics-header">
+      <h2>Báo cáo & Phân tích</h2>
+      <div class="filter-controls">
+        <select id="dateRange">
+          <option value="7days">7 ngày qua</option>
+          <option value="30days">30 ngày qua</option>
+          <option value="quarter">Quý này</option>
+          <option value="year">Năm nay</option>
+          <option value="custom">Tùy chọn</option>
+        </select>
+        <button class="btn-export">📥 Tải xuống báo cáo</button>
+      </div>
+    </div>
+
+    <!-- KPI METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <h4>Doanh thu</h4>
+        <p class="metric-value">125.8M</p>
+        <p class="metric-change positive">↑ 24% so với kỳ trước</p>
+      </div>
+
+      <div class="metric-card">
+        <h4>Số đơn hàng</h4>
+        <p class="metric-value">1,248</p>
+        <p class="metric-change positive">↑ 18% so với kỳ trước</p>
+      </div>
+
+      <div class="metric-card">
+        <h4>Giá trị trung bình</h4>
+        <p class="metric-value">100.8k</p>
+        <p class="metric-change neutral">→ 0% so với kỳ trước</p>
+      </div>
+
+      <div class="metric-card">
+        <h4>Tỷ lệ chuyển đổi</h4>
+        <p class="metric-value">3.24%</p>
+        <p class="metric-change positive">↑ 0.5% so với kỳ trước</p>
+      </div>
+
+      <div class="metric-card">
+        <h4>Khách hàng mới</h4>
+        <p class="metric-value">156</p>
+        <p class="metric-change positive">↑ 42% so với kỳ trước</p>
+      </div>
+
+      <div class="metric-card">
+        <h4>Tỷ lệ giữ chân</h4>
+        <p class="metric-value">87.5%</p>
+        <p class="metric-change positive">↑ 5% so với kỳ trước</p>
+      </div>
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="charts-section">
+      <div class="chart-box">
+        <h3>Doanh thu hàng ngày</h3>
+        <div class="chart-wrapper">
+          <canvas id="dailyRevenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Phân bổ danh mục</h3>
+        <div class="chart-wrapper">
+          <canvas id="categoryDistributionChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Đơn hàng theo trạng thái</h3>
+        <div class="chart-wrapper">
+          <canvas id="orderStatusChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Tăng trưởng khách hàng</h3>
+        <div class="chart-wrapper">
+          <canvas id="customerGrowthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Sản phẩm bán chạy</h3>
+        <div class="chart-wrapper">
+          <canvas id="topProductsChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Tỷ lệ tồn kho</h3>
+        <div class="chart-wrapper">
+          <canvas id="inventoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILED TABLES -->
+    <div class="tables-section">
+      <div class="table-wrapper">
+        <h3>Top 10 sản phẩm bán chạy nhất</h3>
+        <table class="analytics-table">
+          <thead>
+            <tr>
+              <th>Sản phẩm</th>
+              <th>Bán được</th>
+              <th>Doanh thu</th>
+              <th>% Doanh thu</th>
+              <th>Tồn kho</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Giày chạy Nike</td>
+              <td>145</td>
+              <td>145.000.000đ</td>
+              <td>11.5%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Balo laptop</td>
+              <td>98</td>
+              <td>98.000.000đ</td>
+              <td>7.8%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Tai nghe Bluetooth</td>
+              <td>87</td>
+              <td>87.000.000đ</td>
+              <td>6.9%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Đồng hồ thông minh</td>
+              <td>72</td>
+              <td>72.000.000đ</td>
+              <td>5.7%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Bóp da cao cấp</td>
+              <td>65</td>
+              <td>65.000.000đ</td>
+              <td>5.2%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Ví tiền da</td>
+              <td>58</td>
+              <td>58.000.000đ</td>
+              <td>4.6%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Dây đeo túi</td>
+              <td>52</td>
+              <td>52.000.000đ</td>
+              <td>4.1%</td>
+              <td><span class="negative">⚠ Ít</span></td>
+            </tr>
+            <tr>
+              <td>Lót giày thể thao</td>
+              <td>48</td>
+              <td>48.000.000đ</td>
+              <td>3.8%</td>
+              <td><span class="negative">⚠ Ít</span></td>
+            </tr>
+            <tr>
+              <td>Túi đeo chéo</td>
+              <td>42</td>
+              <td>42.000.000đ</td>
+              <td>3.3%</td>
+              <td><span class="positive">✓ Đầy</span></td>
+            </tr>
+            <tr>
+              <td>Vớ thể thao</td>
+              <td>38</td>
+              <td>38.000.000đ</td>
+              <td>3.0%</td>
+              <td><span class="negative">⚠ Ít</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrapper">
+        <h3>Danh mục bán hàng</h3>
+        <table class="analytics-table">
+          <thead>
+            <tr>
+              <th>Danh mục</th>
+              <th>Đơn hàng</th>
+              <th>Số lượng bán</th>
+              <th>Doanh thu</th>
+              <th>Tăng trưởng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Giày dép</td>
+              <td>456</td>
+              <td>789</td>
+              <td>545.250.000đ</td>
+              <td><span class="positive">+24%</span></td>
+            </tr>
+            <tr>
+              <td>Balo & Túi</td>
+              <td>342</td>
+              <td>548</td>
+              <td>324.560.000đ</td>
+              <td><span class="positive">+18%</span></td>
+            </tr>
+            <tr>
+              <td>Phụ kiện</td>
+              <td>450</td>
+              <td>1200</td>
+              <td>156.000.000đ</td>
+              <td><span class="positive">+5%</span></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td><strong>Tổng</strong></td>
+              <td>1248</td>
+              <td>2537</td>
+              <td><strong>1.025.810.000đ</strong></td>
+              <td><span class="negative">-5%</span></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- ALERTS & WARNINGS -->
+    <div class="alerts-section">
+      <div class="alert-card alert-warning">
+        <h5 class="alert-title">⚠️ Sản phẩm sắp hết hàng</h5>
+        <p class="alert-message">5 sản phẩm có tồn kho dưới 10 sản phẩm</p>
+        <button>Xem chi tiết</button>
+      </div>
+
+      <div class="alert-card alert-success">
+        <h5 class="alert-title">✅ Doanh thu tăng mạnh</h5>
+        <p class="alert-message">Doanh thu tuần này tăng 35% so với tuần trước</p>
+        <button>Xem chi tiết</button>
+      </div>
+
+      <div class="alert-card alert-info">
+        <h5 class="alert-title">ℹ️ Khách hàng mới</h5>
+        <p class="alert-message">125 khách hàng mới đăng ký trong 7 ngày qua</p>
+        <button>Xem chi tiết</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="analytics.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

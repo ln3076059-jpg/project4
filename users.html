@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý Người dùng - Admin Panel</title>
+  <link rel="stylesheet" href="style/users.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="order.html">Đặt hàng</a></li>
+      <li><a href="products.html">Sản Phẩm</a></li>
+      <li><a href="users.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Người dùng</a></li>
+      <li><a href="analytics.html">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <div class="users-header">
+      <h2>👥 Quản lý Người dùng</h2>
+      <button class="btn-add-user" onclick="openAddUserModal()">➕ Thêm người dùng mới</button>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-section">
+      <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm theo tên, email..." class="search-input">
+      <select id="roleFilter" class="role-filter">
+        <option value="">Tất cả quyền</option>
+        <option value="admin">Admin</option>
+        <option value="staff">Nhân viên</option>
+        <option value="customer">Khách hàng</option>
+      </select>
+      <select id="statusFilter" class="status-filter">
+        <option value="">Tất cả trạng thái</option>
+        <option value="active">Hoạt động</option>
+        <option value="inactive">Vô hiệu hóa</option>
+      </select>
+    </div>
+
+    <!-- USERS TABLE -->
+    <div class="table-wrapper">
+      <table class="users-table">
+        <thead>
+          <tr>
+            <th>Tên người dùng</th>
+            <th>Email</th>
+            <th>Quyền</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody">
+          <!-- Dữ liệu sẽ được populate từ JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination">
+      <button class="btn-prev">← Trước</button>
+      <span class="page-info">Trang 1 / 5</span>
+      <button class="btn-next">Sau →</button>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM/SỬA NGƯỜI DÙNG -->
+  <div id="userModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Thêm người dùng mới</h3>
+        <button class="btn-close" onclick="closeUserModal()">&times;</button>
+      </div>
+      
+      <form id="userForm" class="user-form">
+        <div class="form-group">
+          <label>Tên đầy đủ *</label>
+          <input type="text" id="fullName" placeholder="Nhập tên người dùng" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" id="email" placeholder="Nhập email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Số điện thoại</label>
+          <input type="tel" id="phone" placeholder="Nhập số điện thoại">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Quyền *</label>
+            <select id="role" required>
+              <option value="admin">Admin</option>
+              <option value="staff">Nhân viên</option>
+              <option value="customer">Khách hàng</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Trạng thái</label>
+            <select id="status">
+              <option value="active">Hoạt động</option>
+              <option value="inactive">Vô hiệu hóa</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mật khẩu *</label>
+          <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+        </div>
+
+        <div class="form-group">
+          <label>Xác nhận mật khẩu *</label>
+          <input type="password" id="confirmPassword" placeholder="Xác nhận mật khẩu" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" onclick="closeUserModal()">Hủy</button>
+          <button type="submit" class="btn-submit">💾 Lưu người dùng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN XÓA -->
+  <div id="deleteModal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Xác nhận xóa người dùng</h3>
+      </div>
+      <p id="deleteMessage">Bạn có chắc chắn muốn xóa người dùng này? Hành động này không thể hoàn tác.</p>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeDeleteModal()">Hủy</button>
+        <button class="btn-delete" onclick="confirmDelete()">🗑️ Xóa người dùng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="users.js"></script>
+</body>
+</html>

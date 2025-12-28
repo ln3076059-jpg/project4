@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Hướng Dẫn</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+      background: #f4f7fa;
+      color: #333;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      color: #0088cc;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #666;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border-left: 4px solid #0088cc;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      color: #0088cc;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      padding: 6px 0;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .card li:before {
+      content: "✓ ";
+      color: #10b981;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    .status {
+      display: inline-block;
+      background: #d1fae5;
+      color: #10b981;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h2 {
+      font-size: 24px;
+      color: #0088cc;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e8eef7;
+    }
+
+    .highlight {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+
+    .link-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #0088cc 0%, #00a0df 100%);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 12px;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 136, 204, 0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    th {
+      background: #f9fbfd;
+      padding: 12px;
+      text-align: left;
+      font-weight: 700;
+      border-bottom: 2px solid #e8eef7;
+      font-size: 13px;
+      color: #666;
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e8eef7;
+      font-size: 13px;
+    }
+
+    tr:hover {
+      background: #f9fbfd;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 24px;
+      color: #999;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <div class="header">
+      <h1>🏪 QuanLyShop Admin Panel</h1>
+      <p>Hệ thống quản lý cửa hàng trực tuyến chuyên nghiệp</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="grid">
+      <!-- Dashboard -->
+      <div class="card">
+        <h3>📊 Dashboard</h3>
+        <p>Trang chính hiển thị tổng quan kinh doanh</p>
+        <ul>
+          <li>6 KPI metrics (lượt xem, sản phẩm, đơn, người dùng, doanh thu, tăng trưởng)</li>
+          <li>2 biểu đồ Chart.js (doanh thu & danh mục)</li>
+          <li>3 bảng dữ liệu (đơn hàng, sản phẩm, khách VIP)</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="dashboard.html" class="link-btn">Mở Dashboard</a>
+      </div>
+
+      <!-- Products -->
+      <div class="card">
+        <h3>📦 Sản phẩm</h3>
+        <p>Quản lý danh sách sản phẩm bán</p>
+        <ul>
+          <li>Bảng danh sách sản phẩm (8 cột)</li>
+          <li>Form thêm/sửa với validation</li>
+          <li>Search & filter theo danh mục</li>
+          <li>10 sản phẩm mẫu sẵn</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="products.html" class="link-btn">Quản lý sản phẩm</a>
+      </div>
+
+      <!-- Orders -->
+      <div class="card">
+        <h3>🛒 Đơn hàng</h3>
+        <p>Hiển thị danh sách đơn hàng</p>
+        <ul>
+          <li>Card grid layout hiện đại</li>
+          <li>Hình ảnh sản phẩm local</li>
+          <li>Giá cả, sort & search</li>
+          <li>4 sản phẩm ví dụ</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="order.html" class="link-btn">Xem đơn hàng</a>
+      </div>
+
+      <!-- Customers -->
+      <div class="card">
+        <h3>👥 Khách hàng</h3>
+        <p>Quản lý thông tin khách hàng</p>
+        <ul>
+          <li>Bảng khách hàng (8 cột)</li>
+          <li>Search theo tên/email/phone</li>
+          <li>Filter theo trạng thái</li>
+          <li>Xem/Sửa/Xóa chi tiết</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="customers.html" class="link-btn">Quản lý khách</a>
+      </div>
+
+      <!-- Analytics -->
+      <div class="card">
+        <h3>📈 Báo cáo</h3>
+        <p>Phân tích & thống kê kinh doanh</p>
+        <ul>
+          <li>6 metric cards với trend</li>
+          <li>6 biểu đồ Chart.js</li>
+          <li>2 bảng chi tiết doanh số</li>
+          <li>3 alert cards</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="analytics.html" class="link-btn">Xem báo cáo</a>
+      </div>
+
+      <!-- Settings -->
+      <div class="card">
+        <h3>⚙️ Cài đặt</h3>
+        <p>Quản lý cấu hình hệ thống</p>
+        <ul>
+          <li>Hồ sơ cá nhân (email, tên, phone)</li>
+          <li>Thay đổi mật khẩu</li>
+          <li>Cài đặt hệ thống (tên, địa chỉ)</li>
+          <li>Cấu hình thông báo</li>
+        </ul>
+        <span class="status">Hoàn tất ✓</span>
+        <a href="settings.html" class="link-btn">Cài đặt hệ thống</a>
+      </div>
+    </div>
+
+    <!-- FEATURES SECTION -->
+    <div class="section">
+      <h2>✨ Tính năng chính</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Trang</th>
+            <th>Chức năng chính</th>
+            <th>Tính năng</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Dashboard</strong></td>
+            <td>Tổng quan kinh doanh</td>
+            <td>KPI metrics, biểu đồ, bảng dữ liệu</td>
+          </tr>
+          <tr>
+            <td><strong>Products</strong></td>
+            <td>CRUD sản phẩm</td>
+            <td>Thêm/Sửa/Xóa, validation, search/filter</td>
+          </tr>
+          <tr>
+            <td><strong>Orders</strong></td>
+            <td>Hiển thị đơn hàng</td>
+            <td>Card layout, hình ảnh local, sort/search</td>
+          </tr>
+          <tr>
+            <td><strong>Customers</strong></td>
+            <td>Quản lý khách hàng</td>
+            <td>Search/filter, xem chi tiết, edit/delete</td>
+          </tr>
+          <tr>
+            <td><strong>Analytics</strong></td>
+            <td>Báo cáo & phân tích</td>
+            <td>6 charts, metrics, detailed tables</td>
+          </tr>
+          <tr>
+            <td><strong>Settings</strong></td>
+            <td>Cấu hình hệ thống</td>
+            <td>Profile, password, notifications, logout</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        📌 Tất cả dữ liệu được lưu vào localStorage - tự động lưu khi refresh trang
+      </div>
+    </div>
+
+    <!-- TECH STACK -->
+    <div class="section">
+      <h2>🔧 Công nghệ sử dụng</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 8px 0;">✓ <strong>HTML5</strong> - Semantic markup, forms, modals</li>
+        <li style="padding: 8px 0;">✓ <strong>CSS3</strong> - Gradients, Grid/Flexbox, responsive design</li>
+        <li style="padding: 8px 0;">✓ <strong>Vanilla JavaScript</strong> - Pure DOM manipulation, no frameworks</li>
+        <li style="padding: 8px 0;">✓ <strong>Chart.js</strong> - 6 types of charts via CDN</li>
+        <li style="padding: 8px 0;">✓ <strong>localStorage</strong> - Data persistence</li>
+        <li style="padding: 8px 0;">✓ <strong>Responsive Design</strong> - Desktop, tablet, mobile</li>
+      </ul>
+    </div>
+
+   
+
+    <!-- GETTING STARTED -->
+    <div class="section">
+      <h2>🚀 Bắt đầu</h2>
+      <ol style="padding-left: 20px;">
+        <li style="padding: 10px 0;">Mở <strong>dashboard.html</strong> trong trình duyệt</li>
+        <li style="padding: 10px 0;">Sử dụng navbar để navigate giữa các trang</li>
+        <li style="padding: 10px 0;">Dữ liệu tự động lưu vào localStorage</li>
+        <li style="padding: 10px 0;">Tất cả chức năng đã sẵn sàng sử dụng</li>
+      </ol>
+
+      <div class="highlight">
+        💡 Mẹo: Bấn F12 để mở DevTools và kiểm tra localStorage trong Application tab
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="section">
+      <h2>📝 Ghi chú</h2>
+      <ul style="list-style: none; padding: 0;">
+        <li style="padding: 8px 0;">✓ Giao diện responsive (desktop, tablet, mobile)</li>
+        <li style="padding: 8px 0;">✓ Consistent color scheme (gradient xanh #0088cc → #00a0df)</li>
+        <li style="padding: 8px 0;">✓ Form validation với error messages</li>
+        <li style="padding: 8px 0;">✓ Toast notifications (success, error, warning, info)</li>
+        <li style="padding: 8px 0;">✓ Modal dialogs với animations</li>
+        <li style="padding: 8px 0;">✓ Sample data pre-loaded</li>
+        <li style="padding: 8px 0;">✓ Chart.js library từ CDN</li>
+      </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <p>Admin Panel v1.0 - Hoàn tất ngày 28/01/2025</p>
+      <p>© 2025 QuanLyShop. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>

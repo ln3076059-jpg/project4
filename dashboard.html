@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Dashboard</a></li>
+      <li><a href="order.html">Đặt hàng</a></li>
+      <li><a href="products.html">Sản Phẩm</a></li>
+      <li><a href="customers.html">Khách hàng</a></li>
+      <li><a href="analytics.html">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <div class="dashboard-header">
+      <h2>Dashboard</h2>
+      <p>Tổng quan hệ thống ngày hôm nay</p>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-cards">
+      <div class="kpi-card kpi-views">
+        <div class="kpi-icon">📊</div>
+        <div class="kpi-info">
+          <h4>Lượt xem</h4>
+          <p class="kpi-value">1,240</p>
+          <span class="kpi-change">+12% so với hôm qua</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-products">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-info">
+          <h4>Sản phẩm</h4>
+          <p class="kpi-value">856</p>
+          <span class="kpi-change">+5 sản phẩm mới</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-orders">
+        <div class="kpi-icon">🛒</div>
+        <div class="kpi-info">
+          <h4>Đơn hàng</h4>
+          <p class="kpi-value">3,247</p>
+          <span class="kpi-change">+8% so với hôm qua</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-users">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-info">
+          <h4>Khách hàng</h4>
+          <p class="kpi-value">542</p>
+          <span class="kpi-change">+23 khách mới</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-revenue">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-info">
+          <h4>Doanh thu</h4>
+          <p class="kpi-value">45.2M</p>
+          <span class="kpi-change">+18% so với tháng trước</span>
+        </div>
+      </div>
+
+      <div class="kpi-card kpi-growth">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-info">
+          <h4>Tăng trưởng</h4>
+          <p class="kpi-value">24.5%</p>
+          <span class="kpi-change">Quý này</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHARTS SECTION -->
+    <div class="charts-section">
+      <div class="chart-container">
+        <h3>Doanh thu theo ngày (7 ngày qua)</h3>
+        <canvas id="revenueChart"></canvas>
+      </div>
+
+      <div class="chart-container">
+        <h3>Danh mục bán chạy</h3>
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- RECENT ORDERS TABLE -->
+    <div class="table-section">
+      <div class="section-header">
+        <h3>Đơn hàng gần đây</h3>
+        <a href="order.html" class="link-more">Xem tất cả →</a>
+      </div>
+      <table class="dashboard-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Sản phẩm</th>
+            <th>Giá</th>
+            <th>Ngày</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>#DH001</td>
+            <td>Nguyễn Linh</td>
+            <td>Áo vest xanh</td>
+            <td>850.000đ</td>
+            <td>28/12/2025</td>
+            <td><span class="badge badge-pending">Chờ xử lý</span></td>
+          </tr>
+          <tr>
+            <td>#DH002</td>
+            <td>Trần Thị Phương</td>
+            <td>Quần vest đen</td>
+            <td>620.000đ</td>
+            <td>28/12/2025</td>
+            <td><span class="badge badge-shipping">Đang giao</span></td>
+          </tr>
+          <tr>
+            <td>#DH003</td>
+            <td>Phạm Huy</td>
+            <td>Cà vạt lụa</td>
+            <td>120.000đ</td>
+            <td>27/12/2025</td>
+            <td><span class="badge badge-completed">Hoàn thành</span></td>
+          </tr>
+          <tr>
+            <td>#DH004</td>
+            <td>Lê Hoàng</td>
+            <td>Dây nịt da</td>
+            <td>280.000đ</td>
+            <td>27/12/2025</td>
+            <td><span class="badge badge-completed">Hoàn thành</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TOP PRODUCTS & CUSTOMERS -->
+    <div class="two-columns">
+      <div class="table-section">
+        <h3>Sản phẩm bán chạy nhất</h3>
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Tên sản phẩm</th>
+              <th>Bán được</th>
+              <th>Doanh thu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Áo vest xanh navy</td>
+              <td>145</td>
+              <td>123.250.000đ</td>
+            </tr>
+            <tr>
+              <td>Quần vest đen</td>
+              <td>98</td>
+              <td>60.760.000đ</td>
+            </tr>
+            <tr>
+              <td>Dây nịt da cao cấp</td>
+              <td>87</td>
+              <td>24.360.000đ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-section">
+        <h3>Khách hàng VIP</h3>
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Tên khách</th>
+              <th>Đơn hàng</th>
+              <th>Chi tiêu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Phạm Huy</td>
+              <td>24</td>
+              <td>8.500.000đ</td>
+            </tr>
+            <tr>
+              <td>Nguyễn Linh</td>
+              <td>18</td>
+              <td>7.200.000đ</td>
+            </tr>
+            <tr>
+              <td>Trần Thị Phương</td>
+              <td>15</td>
+              <td>5.850.000đ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="dashboard.js"></script>
+</body>
+</html>
+</html>

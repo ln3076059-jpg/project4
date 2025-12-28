@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý Đơn hàng - Admin Panel</title>
+    <link rel="stylesheet" href="style/order.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="order.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Đặt hàng</a></li>
+      <li><a href="products.html">Sản Phẩm</a></li>
+      <li><a href="users.html">Người dùng</a></li>
+      <li><a href="analytics.html">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+      <div style="position:relative;margin-left:12px;">
+        <button onclick="openCheckoutModal()" style="background:#ef4444;color:white;border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-weight:700;display:flex;align-items:center;justify-content:center;">🛒</button>
+        <div id="cartBadge" style="position:absolute;top:-6px;right:-6px;background:#ff6b6b;color:white;border-radius:50%;width:20px;height:20px;display:none;align-items:center;justify-content:center;font-size:12px;font-weight:700;">0</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+    <div class="orders-header">
+      <h2>📦 Quản lý Đơn hàng</h2>
+      <div class="header-stats">
+        <div class="stat-card">
+          <span class="stat-label">Tổng đơn</span>
+          <span class="stat-value" id="totalOrders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Chờ xử lý</span>
+          <span class="stat-value pending" id="pendingOrders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Đang giao</span>
+          <span class="stat-value shipping" id="shippingOrders">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hoàn tất</span>
+          <span class="stat-value completed" id="completedOrders">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-section">
+      <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm theo mã đơn, khách hàng..." class="search-input">
+      <select id="statusFilter" class="status-filter">
+        <option value="">Tất cả trạng thái</option>
+        <option value="pending">Chờ xử lý</option>
+        <option value="shipping">Đang giao</option>
+        <option value="completed">Hoàn tất</option>
+        <option value="cancelled">Hủy</option>
+      </select>
+      <select id="sortFilter" class="sort-filter">
+        <option value="newest">Mới nhất</option>
+        <option value="oldest">Cũ nhất</option>
+        <option value="highest">Giá cao nhất</option>
+        <option value="lowest">Giá thấp nhất</option>
+      </select>
+    </div>
+
+    <!-- ORDERS TABLE -->
+    <div class="table-wrapper">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>Mã đơn</th>
+            <th>Khách hàng</th>
+            <th>Sản phẩm</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- Data will be populated by JS -->
+        </tbody>
+      </table>
+    </div>
+    <div id="paginationContainer"></div>
+
+    <!-- PRODUCTS SECTION -->
+    <div class="products-section">
+      <h2>🛍️ Sản phẩm nổi bật</h2>
+      <div class="products-top-controls">
+        <select class="category-filter">
+          <option value="">Giá thấp → cao</option>
+          <option value="high">Giá cao → thấp</option>
+          <option value="name">Theo tên</option>
+        </select>
+        <input type="text" placeholder="Tìm sản phẩm..." class="search-products">
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <!-- Products will be populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CHI TIẾT ĐƠN HÀNG -->
+  <div id="orderModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalOrderId">Chi tiết đơn hàng</h3>
+        <button class="btn-close" onclick="closeOrderModal()">&times;</button>
+      </div>
+      
+      <div class="order-details">
+        <div class="detail-section">
+          <h4>Thông tin khách hàng</h4>
+          <p><strong>Tên:</strong> <span id="detailCustomerName"></span></p>
+          <p><strong>Email:</strong> <span id="detailEmail"></span></p>
+          <p><strong>Số điện thoại:</strong> <span id="detailPhone"></span></p>
+          <p><strong>Địa chỉ:</strong> <span id="detailAddress"></span></p>
+        </div>
+
+        <div class="detail-section">
+          <h4>Chi tiết sản phẩm</h4>
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá</th>
+                <th>Tổng</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="detail-section">
+          <h4>Thông tin thanh toán</h4>
+          <p><strong>Tổng tiền:</strong> <span id="detailTotal"></span></p>
+          <p><strong>Phí vận chuyển:</strong> <span id="detailShipping"></span></p>
+          <p><strong>Thành tiền:</strong> <span id="detailGrandTotal"></span></p>
+          <p><strong>Trạng thái:</strong> <span id="detailStatus"></span></p>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" onclick="closeOrderModal()">Đóng</button>
+          <button type="button" class="btn-ship" id="btnShip" onclick="updateOrderStatus('shipping')">🚚 Giao hàng</button>
+          <button type="button" class="btn-complete" id="btnComplete" onclick="updateOrderStatus('completed')">✅ Hoàn tất</button>
+          <button type="button" class="btn-cancel-order" id="btnCancel" onclick="cancelOrder()">❌ Hủy đơn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN HỦY ĐƠN -->
+  <div id="cancelModal" class="modal">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3>Hủy đơn hàng</h3>
+      </div>
+      <div>
+        <p>Lý do hủy đơn:</p>
+        <textarea id="cancelReason" placeholder="Nhập lý do hủy đơn hàng..." style="width: 100%; padding: 10px; border: 1px solid #e0e8f0; border-radius: 8px; min-height: 80px;"></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeCancelModal()">Không</button>
+        <button class="btn-delete" onclick="confirmCancel()">Hủy đơn hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THANH TOÁN / GIỎ HÀNG -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content" style="max-width:800px;">
+      <div class="modal-header">
+        <h3>🛒 Giỏ hàng & Thanh toán</h3>
+        <button class="btn-close" onclick="closeCheckoutModal()">&times;</button>
+      </div>
+      
+      <div style="padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+        <!-- Giỏ hàng -->
+        <div>
+          <h4 style="color:#0088cc;font-weight:700;margin-bottom:16px;">📦 Sản phẩm trong giỏ</h4>
+          <div style="border:1px solid #e0e8f0;border-radius:8px;overflow:hidden;max-height:250px;overflow-y:auto;">
+            <table style="width:100%;font-size:13px;border-collapse:collapse;">
+              <thead style="background:#f8fbff;position:sticky;top:0;">
+                <tr>
+                  <th style="padding:10px;text-align:left;font-weight:700;color:#475569;border-bottom:1px solid #e0e8f0;">Sản phẩm</th>
+                  <th style="padding:10px;text-align:center;font-weight:700;color:#475569;border-bottom:1px solid #e0e8f0;width:60px;">SL</th>
+                  <th style="padding:10px;text-align:right;font-weight:700;color:#475569;border-bottom:1px solid #e0e8f0;width:80px;">Giá</th>
+                  <th style="padding:10px;text-align:right;font-weight:700;color:#475569;border-bottom:1px solid #e0e8f0;width:50px;"></th>
+                </tr>
+              </thead>
+              <tbody id="checkoutCartBody">
+                <tr><td colspan="4" style="text-align:center;padding:20px;color:#999;">Giỏ hàng trống</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:16px;padding:16px;background:#f8fbff;border-radius:8px;border-left:4px solid #0088cc;">
+            <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#0088cc;">
+              <span>Tổng:</span>
+              <span id="checkoutTotal">₫0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Thông tin khách hàng -->
+        <div>
+          <h4 style="color:#0088cc;font-weight:700;margin-bottom:16px;">👤 Thông tin giao hàng</h4>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <label style="display:block;font-size:12px;font-weight:600;color:#666;margin-bottom:6px;">Tên khách hàng *</label>
+              <input type="text" id="checkoutCustomerName" placeholder="VD: Nguyễn Văn A" style="width:100%;padding:10px 12px;border:1px solid #e0e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:600;color:#666;margin-bottom:6px;">Email *</label>
+              <input type="email" id="checkoutEmail" placeholder="example@email.com" style="width:100%;padding:10px 12px;border:1px solid #e0e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:600;color:#666;margin-bottom:6px;">Số điện thoại *</label>
+              <input type="tel" id="checkoutPhone" placeholder="0912345678" style="width:100%;padding:10px 12px;border:1px solid #e0e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;">
+            </div>
+            <div>
+              <label style="display:block;font-size:12px;font-weight:600;color:#666;margin-bottom:6px;">Địa chỉ giao hàng *</label>
+              <textarea id="checkoutAddress" placeholder="123 Đường Lê Lợi, TP.HCM" style="width:100%;padding:10px 12px;border:1px solid #e0e8f0;border-radius:8px;font-size:13px;box-sizing:border-box;min-height:70px;resize:vertical;"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="background:#f8fbff;border-top:2px solid #e0e8f0;">
+        <button class="btn-cancel" onclick="closeCheckoutModal()">← Quay lại</button>
+        <button class="btn-complete" onclick="confirmPurchase()" style="flex:1;">💳 Xác nhận đặt hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="orders.js"></script>
+</body>
+</html>

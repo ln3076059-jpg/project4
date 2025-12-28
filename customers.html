@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khách hàng - Admin Panel</title>
+  <link rel="stylesheet" href="style/customers.css">
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="order.html">Đặt hàng</a></li>
+      <li><a href="products.html">Sản Phẩm</a></li>
+      <li><a href="customers.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Khách hàng</a></li>
+      <li><a href="analytics.html">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>👥 Quản lý Khách hàng</h2>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="search-box">
+          <input type="text" id="customerSearch" placeholder="Tìm kiếm khách hàng...">
+        </div>
+        <select id="customerFilter" class="filter-select">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="inactive">Khóa</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-secondary" onclick="alert('Tính năng sẽ cập nhật')">📥 Nhập</button>
+        <button class="btn btn-secondary" onclick="alert('Tính năng sẽ cập nhật')">📤 Xuất</button>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Tên khách hàng</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Số đơn</th>
+            <th>Tổng chi tiêu</th>
+            <th>Trạng thái</th>
+            <th>Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Data loaded by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="detailModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Chi tiết khách hàng</h3>
+        <button class="close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Content loaded by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-modal-close">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="customers.js"></script>
+</body>
+</html>

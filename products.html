@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sản phẩm</title>
+  <link rel="stylesheet" href="style/products.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <nav class="navbar">
+    <div class="logo">🏪 QuanLyShop</div>
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="order.html">Đặt hàng</a></li>
+      <li><a href="products.html" style="opacity: 1; border-bottom: 2px solid white; padding-bottom: 2px;">Sản Phẩm</a></li>
+      <li><a href="customers.html">Khách hàng</a></li>
+      <li><a href="analytics.html">Báo cáo</a></li>
+      <li><a href="settings.html">Cài đặt</a></li>
+    </ul>
+    <div class="user">
+      <span>Admin</span>
+      <img src="https://ui-avatars.com/api/?name=Admin" alt="Avatar">
+    </div>
+  </nav>
+
+   <!-- Content -->
+  <div class="content">
+
+    <div class="topbar">
+      <h2>Quản lý Sản Phẩm</h2>
+      <button class="btn-add" onclick="openPopup('add')">+ Thêm sản phẩm</button>
+    </div>
+    <!-- POPUP FORM -->
+  <div class="popup" id="productPopup">
+    <div class="popup-content">
+      <div class="popup-header">
+        <h3 id="popupTitle">Thêm sản phẩm</h3>
+        <button class="popup-close" onclick="closePopup()">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="pName">Tên sản phẩm *</label>
+        <input id="pName" type="text" placeholder="Nhập tên sản phẩm..." required>
+        <span class="error-msg" id="errorName"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="pPrice">Giá (đ) *</label>
+        <input id="pPrice" type="number" placeholder="Nhập giá sản phẩm..." min="0" required>
+        <span class="error-msg" id="errorPrice"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="pQty">Số lượng *</label>
+        <input id="pQty" type="number" placeholder="Nhập số lượng..." min="0" required>
+        <span class="error-msg" id="errorQty"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="pCate">Danh mục *</label>
+        <select id="pCate" required>
+          <option value="">-- Chọn danh mục --</option>
+          <option value="Áo vest">Áo vest</option>
+          <option value="Quần vest">Quần vest</option>
+          <option value="Phụ kiện">Phụ kiện</option>
+        </select>
+        <span class="error-msg" id="errorCate"></span>
+      </div>
+
+      <div class="popup-actions">
+        <button class="btn-save" id="saveProduct">Lưu</button>
+        <button class="btn-cancel" onclick="closePopup()">Hủy</button>
+      </div>
+    </div>
+  </div>
+
+
+    <div class="search-bar">
+      <input id="searchInput" type="text" placeholder="🔍 Tìm kiếm sản phẩm...">
+      <select id="categoryFilter">
+        <option value="all">Tất cả danh mục</option>
+        <option value="Áo vest">Áo vest</option>
+        <option value="Quần vest">Quần vest</option>
+        <option value="Phụ kiện">Phụ kiện</option>
+      </select>
+    </div>
+
+    <table class="product-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tên sản phẩm</th>
+          <th>Giá</th>
+          <th>Số lượng</th>
+          <th>Danh mục</th>
+          <th>Hành động</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Dữ liệu sẽ được chèn ở đây bởi javascript -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="products.js"></script>
+</body>
+</html>
